@@ -4,9 +4,31 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SafeClip – Save to Notion. Never lose a clip.</title>
-<meta name="description" content="SafeClip saves web pages into your Notion databases. Every clip is queued on your computer and retried until it lands, so nothing gets lost.">
+<title>SafeClip – Notion Web Clipper for Chrome. Never lose a clip.</title>
+<meta name="description" content="SafeClip is a free Notion web clipper for Chrome, Brave and Edge. Save articles, highlights and links into Notion databases with tags and fields filled in. Every clip is queued and retried, so nothing gets lost.">
 <link rel="icon" href="/safeclip/icon.png">
+<link rel="canonical" href="https://yoahka.com/safeclip/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SafeClip – Save to Notion",
+  "alternateName": "SafeClip",
+  "description": "SafeClip is a Notion web clipper for Chrome, Brave and Edge. It saves web pages, articles, highlighted text and links into Notion databases with tags, status, dates and other properties filled in. Every clip is queued on your computer and retried until Notion confirms it, so nothing is lost.",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Brave, Edge",
+  "url": "https://yoahka.com/safeclip/",
+  "downloadUrl": "https://chromewebstore.google.com/detail/onnknodmllngbndfmedlnookbajfolpn",
+  "image": "https://yoahka.com/safeclip/hero.png",
+  "softwareVersion": "1.3.0",
+  "featureList": ["Save full articles, highlights or links to Notion", "Fill in any Notion database property before saving", "Local queue with automatic retries", "Update an already-saved page instead of making a duplicate", "Presets and per-website defaults", "Several Notion workspaces", "Keyboard shortcut and right-click quick save"],
+  "offers": [
+    {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "30 clips a month, every feature"},
+    {"@type": "Offer", "name": "Pro monthly", "price": "4.99", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Pro yearly", "price": "36", "priceCurrency": "USD"}
+  ]
+}
+</script>
 <meta property="og:title" content="SafeClip – Save to Notion. Never lose a clip.">
 <meta property="og:description" content="Clip any page into your Notion databases, with tags and fields filled in. Every save is queued and retried until it lands.">
 <meta property="og:image" content="https://yoahka.com/safeclip/hero.png">
@@ -169,6 +191,78 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:var(--text)}
 footer .links{display:flex;gap:22px}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What happens if I'm offline when I clip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The clip is stored on your computer and sent automatically when you're back online. You can see anything still waiting in SafeClip's settings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you see my pages or my Notion data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Clips go straight from your browser to Notion's official API. SafeClip has no analytics, no tracking and no server that receives your pages. Privacy policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a Notion database?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You can save into any normal page. If you want tags and a reading status, SafeClip can create a Reading list database for you in one click."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use more than one Notion workspace?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. In SafeClip's settings choose Add another workspace and pick it in Notion. Every connected workspace's databases show up in one list when you clip."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add a page or database later?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open it in Notion and pick ··· → Connections → SafeClip, then press refresh in SafeClip."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which browsers does it work in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chrome, Brave, Edge and other Chromium browsers, installed from the Chrome Web Store."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What counts as a clip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each page, selection or link you save is one clip. The free plan includes 30 a month and resets on the 1st. Pro is unlimited."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cancel Pro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open SafeClip's settings and choose Manage subscription. You keep Pro until the end of the period you paid for. Problems? Email yousufsak99@gmail.com."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -182,7 +276,7 @@ footer .links{display:flex;gap:22px}
 
 <header class="hero">
   <div class="wrap">
-    <span class="pill"><b>New</b> Presets, website defaults and auto-filled fields</span>
+    <span class="pill"><b>New</b> Update saved pages, new select options, several workspaces</span>
     <h1>Save the web<br>to Notion.<br><span class="soft">Never lose a clip.</span></h1>
     <p class="lede">Clip any page into your Notion databases with tags, status and dates filled in. Every save is kept on your computer and retried until Notion confirms it.</p>
     <div class="cta">
