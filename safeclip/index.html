@@ -173,6 +173,47 @@ h2{font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.04em;font-
 .flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .flow em{font-style:normal;color:var(--faint)}
 
+/* feature demos: drawn in px at a fixed size, scaled to the card by --k. Markup is the finished state, JS plays it. */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:52px}
+.demo{grid-column:span 6;min-width:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--tint,var(--soft))}
+.demo.w12{grid-column:span 12}.demo.w8{grid-column:span 8}.demo.w7{grid-column:span 7}.demo.w5{grid-column:span 5}.demo.w4{grid-column:span 4}
+.demo .txt{padding:30px 32px 22px}
+.demo h3{font-size:25px;line-height:1.15;letter-spacing:-.03em;font-weight:750;margin:0 0 8px}
+.demo .txt p{margin:0;color:#55554f;font-size:15.5px;line-height:1.5;max-width:520px}
+.fit{margin-top:auto;position:relative;overflow:hidden;width:100%}
+.scene{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,1));font-size:12px;line-height:1.45;color:var(--text)}
+.scene *{position:absolute}
+.scene .flow-in,.scene .flow-in *{position:static}
+.scene .flow-in .rel{position:relative}
+.scene svg{display:block}
+.win{background:#fff;border-radius:12px;box-shadow:0 18px 44px -14px rgba(20,20,40,.32),0 0 0 1px rgba(17,17,17,.07);overflow:hidden}
+.win>.top{left:0;right:0;top:0;height:28px;background:#f6f6f4;border-bottom:1px solid var(--line)}
+.win>.top i{top:10px;width:8px;height:8px;border-radius:50%;background:#dcdcd8}
+.win>.top i:nth-child(1){left:12px}.win>.top i:nth-child(2){left:25px}.win>.top i:nth-child(3){left:38px}
+.win>.top span{left:62px;right:14px;top:5px;height:18px;line-height:17px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:9.5px;color:var(--muted);padding:0 10px;white-space:nowrap;overflow:hidden}
+.ln{height:7px;border-radius:4px;background:#e8e8e4}
+.cur{left:0;top:0;width:24px;height:24px;z-index:9;opacity:0}
+.cur svg{width:24px;height:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.cur i{left:-9px;top:-9px;width:24px;height:24px;border-radius:50%;background:rgba(17,17,17,.3);opacity:0}
+.ok{display:flex;align-items:center;gap:8px;background:#141414;color:#f5f5f3;border-radius:999px;padding:7px 15px 7px 8px;font-size:12px;font-weight:550;white-space:nowrap;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.ok *{position:static}
+.ok b{width:18px;height:18px;border-radius:50%;background:#22c55e;display:grid;place-items:center}
+.ok b svg,.tick svg{width:11px;height:11px}
+.pchip{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;line-height:1.5;white-space:nowrap}
+.blue{background:#d9e8f7;color:#1c4a73}.grn{background:#dcefdf;color:#21573a}.pnk{background:#f8dfea;color:#7c2a50}.yel{background:#fbeec4;color:#6b4c0c}.pur{background:#e8def6;color:#4f3278}.org{background:#fbe2cf;color:#7d4015}
+.prop{display:grid;grid-template-columns:74px 1fr;align-items:center;font-size:11.5px;min-height:23px}
+.prop>span:first-child{color:var(--faint)}
+
+/* wall of pages */
+.wall{margin-top:auto;padding:6px 0 32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.lane{display:flex;gap:16px;width:max-content;padding:8px 8px}
+.lane+.lane{margin-left:-120px}
+.tile{width:224px;flex:none;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px -10px rgba(20,20,40,.25),0 0 0 1px rgba(17,17,17,.06)}
+.tile svg{display:block;width:100%;height:118px}
+.tile div{padding:11px 13px 13px;font-size:13px;line-height:1.35}
+.tile b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+@media (max-width:860px){.bento{gap:14px}.bento .demo{grid-column:span 12}.demo .txt{padding:26px 22px 18px}.demo h3{font-size:23px}.tile{width:178px}.tile svg{height:94px}}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:52px}
 .grid div{background:var(--bg);padding:30px}
 .grid h3{font-size:17px;letter-spacing:-.01em;margin:14px 0 6px}
@@ -411,17 +452,159 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 22px}
     <div class="eyebrow">Features</div>
     <h2>Everything filled in before you hit save.</h2>
     <p class="sub">Pick a database and SafeClip shows its real columns, already filled from the page.</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="p-alps" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#ffd9b8" d="M0 0h240v140H0z"/><circle cx="176" cy="42" r="19" fill="#ff9d6b"/><path fill="#a9a6d6" d="m0 92 38-42 26 26 36-50 44 54 28-28 68 52v40H0z"/><path fill="#fff" d="m100 26 17 21-9-2-7 7-7-8-8 2zM38 50l12 12-8-1-6 4-7-4z"/><path fill="#5f62a6" d="m0 112 52-30 40 24 48-34 50 32 50-20v56H0z"/><path fill="#2f3a6e" d="M0 126q60-22 120-4t120-8v26H0z"/><path fill="#1f2850" d="m24 130 7-22 7 22zm14 3 6-17 6 17zm148-3 7-22 7 22zm16 4 5-16 6 16z"/></symbol>
+      <symbol id="p-ramen" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#f7c8b4" d="M0 0h240v140H0z"/><ellipse cx="120" cy="124" rx="78" ry="8" fill="#e5a78f"/><path fill="#c23b2e" d="M52 62h136q-4 58-46 62H98Q56 120 52 62z"/><ellipse cx="120" cy="62" rx="68" ry="20" fill="#8f2419"/><ellipse cx="120" cy="63" rx="61" ry="16" fill="#f0b254"/><path d="M76 62q12-10 24 0t24 0 24 0M84 69q12-9 22 0t22 0 22 0" fill="none" stroke="#fbe2a4" stroke-width="4" stroke-linecap="round"/><ellipse cx="96" cy="57" rx="14" ry="9" fill="#fff"/><circle cx="96" cy="57" r="5" fill="#f59a23"/><path fill="#2f5d3a" d="m146 40 20 4-6 22-18-3z"/><path d="M130 50 206 14M136 54l74-30" stroke="#6b3b24" stroke-width="4" stroke-linecap="round"/><path d="M84 34q-6-8 0-15t0-14M104 32q-6-8 0-15" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></symbol>
+      <symbol id="p-lamp" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#cfe3dc" d="M0 0h240v140H0z"/><path fill="#fff3c2" opacity=".85" d="m104 56-34 62h112l-34-62z"/><path fill="#a97c50" d="M0 118h240v22H0z"/><path fill="#22564b" d="M106 26h40l16 34H90z"/><path d="M126 26V14h42v104" fill="none" stroke="#5a3b22" stroke-width="5" stroke-linejoin="round"/><rect x="144" y="112" width="48" height="8" rx="4" fill="#5a3b22"/><path fill="#e4715a" d="M42 106h34v12H42z"/><path fill="#f3c25c" d="M46 95h28v11H46z"/></symbol>
+      <symbol id="p-team" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#cdd9fb" d="M0 0h240v140H0z"/><rect x="30" y="24" width="52" height="40" rx="6" fill="#ffd166"/><rect x="94" y="24" width="52" height="40" rx="6" fill="#fff"/><rect x="158" y="24" width="52" height="40" rx="6" fill="#ff8fa3"/><rect x="30" y="76" width="52" height="40" rx="6" fill="#fff"/><rect x="94" y="76" width="52" height="40" rx="6" fill="#4361ee"/><rect x="158" y="76" width="52" height="40" rx="6" fill="#80d6b4"/><path d="M82 44h12M146 44h12M120 64v12M82 96h12M146 96h12" stroke="#27336b" stroke-width="3"/><path d="m110 96 7 7 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="p-video" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#3a2a5d" d="M0 0h240v140H0z"/><circle cx="120" cy="82" r="50" fill="#ff7e67"/><path fill="#ffb35c" d="M70 82a50 50 0 0 1 100 0z"/><path fill="#241a40" d="M0 92h240v48H0z"/><path d="M80 102h80M92 112h56M104 122h32" stroke="#ff7e67" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="66" r="23" fill="#fff"/><path fill="#241a40" d="m113 54 20 12-20 12z"/><path d="M14 131h212" stroke="#6f5f96" stroke-width="3"/><path d="M14 131h76" stroke="#fff" stroke-width="3"/></symbol>
+      <symbol id="p-job" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#bfe3f4" d="M0 0h240v140H0z"/><circle cx="46" cy="34" r="13" fill="#fff"/><circle cx="62" cy="36" r="10" fill="#fff"/><path fill="#6ba7c6" d="M22 70h48v70H22zM176 58h46v82h-46z"/><path fill="#1f5673" d="M78 26h88v114H78z"/><path fill="#ffe08a" d="M90 40h14v14H90zm25 0h14v14h-14zm25 0h14v14h-14zM90 66h14v14H90zm50 0h14v14h-14zM115 92h14v14h-14z"/><path fill="#3d7d9e" d="M115 66h14v14h-14zM90 92h14v14H90zm50 0h14v14h-14z"/><path fill="#0f3347" d="M112 116h20v24h-20z"/></symbol>
+      <symbol id="p-paper" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#e4dcf6" d="M0 0h240v140H0z"/><path fill="#fff" d="M48 18h144v122H48z"/><path d="M62 34h72M62 44h48" stroke="#4a3b75" stroke-width="5" stroke-linecap="round"/><path fill="#c9b8ee" d="M66 92h14v32H66zm22-14h14v46H88zm22-14h14v60h-14z"/><path d="m140 118 12-20 12 8 16-36" fill="none" stroke="#7a4fd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="70" r="5" fill="#ff7a59"/></symbol>
+      <symbol id="p-house" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#d5ecc8" d="M0 0h240v140H0z"/><path fill="#7fb36a" d="M0 112q120-20 240 0v28H0z"/><path fill="#fff6e6" d="M76 62h88v58H76z"/><path fill="#d65f45" d="m64 66 56-42 56 42z"/><path fill="#7a3e2b" d="M110 86h20v34h-20z"/><path fill="#8cc7e6" d="M84 76h18v16H84zm54 0h18v16h-18z"/><circle cx="34" cy="78" r="19" fill="#4e8a4a"/><path fill="#6b4a2e" d="M31 92h6v26h-6z"/><circle cx="204" cy="86" r="15" fill="#4e8a4a"/><path fill="#6b4a2e" d="M202 98h5v20h-5z"/></symbol>
+      <symbol id="p-pod" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#ffcf5c" d="M0 0h240v140H0z"/><path d="M28 60v20M44 48v44M60 34v72M76 54v32M164 54v32M180 34v72M196 48v44M212 60v20" stroke="#e08a1e" stroke-width="7" stroke-linecap="round"/><rect x="102" y="22" width="36" height="62" rx="18" fill="#2d2a32"/><path d="M92 66a28 28 0 0 0 56 0M120 94v22M102 118h36" fill="none" stroke="#2d2a32" stroke-width="5" stroke-linecap="round"/><path d="M110 42h20M110 52h20" stroke="#ffcf5c" stroke-width="3"/></symbol>
+      <symbol id="p-plant" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#f9dfe3" d="M0 0h240v140H0z"/><path d="M120 96V46M120 88Q96 74 86 56M120 84q26-10 34-30" stroke="#2f6b46" stroke-width="4" fill="none"/><path fill="#3f8f5d" d="M120 52q-24-20-6-42 28 14 6 42zM90 64Q58 66 50 38q36-4 40 26zM150 62q34 2 42-26-36-4-42 26z"/><path fill="#57ad77" d="M108 88q-28 8-40-12 28-12 40 12zM132 86q28 8 40-12-28-12-40 12z"/><path fill="#d9714e" d="M92 94h56l-7 38h-42z"/><path fill="#bd5a3a" d="M88 90h64v10H88z"/></symbol>
+      <symbol id="p-book" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#bfe0db" d="M0 0h240v140H0z"/><path fill="#0f5c5c" d="M84 16h70q6 0 6 6v100H90q-8 0-8-8V18z"/><path fill="#fff" d="M90 110h70v12H90q-6 0-6-6t6-6z"/><circle cx="122" cy="54" r="19" fill="#f6b93b"/><path fill="#0a4242" d="M98 78q12-16 24-4t26-6v26H98z"/><path fill="#ef6f5b" d="M140 104h11v32l-5-6-6 6z"/></symbol>
+      <symbol id="p-code" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><path fill="#20263c" d="M0 0h240v140H0z"/><g stroke-width="6" stroke-linecap="round"><path d="M30 30h34" stroke="#ff7eb6"/><path d="M76 30h56" stroke="#8be0ff"/><path d="M46 50h50" stroke="#ffd479"/><path d="M108 50h32" stroke="#9be89b"/><path d="M46 70h30" stroke="#8be0ff"/><path d="M88 70h64" stroke="#ff7eb6"/><path d="M46 90h72" stroke="#9be89b"/><path d="M30 110h16" stroke="#ff7eb6"/></g><g fill="#4d6bff"><rect x="168" y="28" width="20" height="38" rx="4"/><rect x="194" y="28" width="20" height="16" rx="4" fill="#8be0ff"/><rect x="194" y="50" width="20" height="38" rx="4" fill="#ff7eb6"/><rect x="168" y="72" width="20" height="16" rx="4" fill="#ffd479"/></g></symbol>
+      <symbol id="i-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.4L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs></svg>
+    <div class="bento">
+      <article class="demo w12" style="--tint:linear-gradient(120deg,#eef1ff,#fdf0f4 55%,#fff5e3)">
+        <div class="txt"><h3>Save any page you find</h3><p>Recipes, trips, jobs, papers, things to buy. Each one goes to the database you pick, with its title, link and image.</p></div>
+        <div class="wall" aria-hidden="true">
+          <div class="lane"><div class="tile"><svg><use href="#p-ramen"/></svg><div><b>Weeknight miso ramen</b><span class="pchip org">Recipes</span></div></div><div class="tile"><svg><use href="#p-alps"/></svg><div><b>Four days in the Dolomites</b><span class="pchip blue">Trips</span></div></div><div class="tile"><svg><use href="#p-lamp"/></svg><div><b>Walnut desk lamp</b><span class="pchip grn">Wishlist</span></div></div><div class="tile"><svg><use href="#p-video"/></svg><div><b>Film photography basics</b><span class="pchip pur">Watch later</span></div></div><div class="tile"><svg><use href="#p-job"/></svg><div><b>Product designer, Lisbon</b><span class="pchip blue">Jobs</span></div></div><div class="tile"><svg><use href="#p-plant"/></svg><div><b>How to repot a monstera</b><span class="pchip pnk">Home</span></div></div></div>
+          <div class="lane"><div class="tile"><svg><use href="#p-team"/></svg><div><b>Why small teams ship faster</b><span class="pchip yel">Reading list</span></div></div><div class="tile"><svg><use href="#p-house"/></svg><div><b>Two-bed flat with a garden</b><span class="pchip grn">House hunt</span></div></div><div class="tile"><svg><use href="#p-paper"/></svg><div><b>Sleep and memory: a review</b><span class="pchip pur">Research</span></div></div><div class="tile"><svg><use href="#p-pod"/></svg><div><b>Episode 42: The quiet web</b><span class="pchip yel">Podcasts</span></div></div><div class="tile"><svg><use href="#p-book"/></svg><div><b>The long way round</b><span class="pchip org">Books</span></div></div><div class="tile"><svg><use href="#p-code"/></svg><div><b>A guide to CSS grid</b><span class="pchip pnk">Dev notes</span></div></div></div>
+        </div>
+      </article>
+      <article class="demo w8" style="--tint:linear-gradient(140deg,#dfe8ff,#efe3fb)">
+        <div class="txt"><h3>Screenshots, just drag</h3><p>Draw a box over any part of a page. It's saved with your clip, or into a files column.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:640/440"><div class="scene" data-w="640" data-dur="9000" style="width:640px;height:440px">
+          <div class="win" style="left:28px;top:8px;width:392px;height:420px"><div class="top"><i></i><i></i><i></i><span>slowroads.travel/four-days-in-the-dolomites</span></div>
+            <div style="left:24px;top:42px;font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Four days in the Dolomites</div>
+            <svg style="left:24px;top:80px;width:344px;height:200px;border-radius:8px"><use href="#p-alps"/></svg>
+            <div class="ln" style="left:24px;top:298px;width:344px"></div><div class="ln" style="left:24px;top:314px;width:320px"></div><div class="ln" style="left:24px;top:330px;width:336px"></div><div class="ln" style="left:24px;top:346px;width:210px"></div>
+            <div data-box="44,96,300,166" style="left:44px;top:96px;width:300px;height:166px;border:2px solid #fff;border-radius:3px;box-shadow:0 0 0 900px rgba(15,18,40,.5);opacity:0"></div>
+          </div>
+          <div class="win" style="left:396px;top:44px;width:220px;height:340px">
+            <div style="left:18px;top:16px;font-size:11px;color:var(--faint);white-space:nowrap">Trips</div>
+            <div style="left:18px;top:34px;font-size:16px;line-height:1.2;font-weight:750;letter-spacing:-.02em;width:184px">Four days in the Dolomites</div>
+            <div class="flow-in" style="position:absolute;left:18px;top:82px;width:184px"><div class="prop"><span>Status</span><span><span class="pchip blue">Planning</span></span></div><div class="prop"><span>Tags</span><span><span class="pchip grn">Hiking</span> <span class="pchip org">Italy</span></span></div></div>
+            <div style="left:18px;top:140px;width:184px;height:102px;border-radius:6px;background:#f3f3f0"></div>
+            <div class="ln" style="left:18px;top:258px;width:184px"></div><div class="ln" style="left:18px;top:274px;width:160px"></div><div class="ln" style="left:18px;top:290px;width:172px"></div><div class="ln" style="left:18px;top:306px;width:96px"></div>
+          </div>
+          <div data-shot style="left:414px;top:184px;width:184px;height:102px;border-radius:6px;overflow:hidden;z-index:5"><svg style="left:0;top:0;width:100%;height:100%"><use href="#p-alps"/></svg></div>
+          <div data-flash style="left:72px;top:104px;width:300px;height:166px;background:#fff;opacity:0;z-index:6"></div>
+          <div class="ok" style="left:432px;top:356px;z-index:7" data-in="70,up"><b><svg><use href="#i-ok"/></svg></b>Saved to Trips</div>
+          <div class="cur" data-path="0:330,390 9:72,104! 13:72,104 33:372,270 38:372,270 50:500,330 100:500,330"><i></i><svg><use href="#i-cur"/></svg></div>
+        </div></div>
+      </article>
+      <article class="demo w4" style="--tint:linear-gradient(160deg,#ffe9d6,#ffdfe0)">
+        <div class="txt"><h3>Every column, filled in</h3><p>Tags, status, dates, numbers, files and relations, with author and date read from the page.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:320/440"><div class="scene" data-w="320" data-dur="9000" style="width:320px;height:440px">
+          <div class="win" style="left:22px;top:6px;width:276px;height:440px;border-radius:14px 14px 0 0">
+            <div style="left:18px;top:13px;font-weight:700;font-size:13px">SafeClip</div><div style="right:18px;top:14px;font-size:11px;color:var(--faint)">Recipes</div>
+            <div style="left:0;right:0;top:44px;height:1px;background:var(--line)"></div>
+            <div style="left:18px;top:54px;font-size:11px;color:var(--muted)">Title</div><div class="fld" data-green="8" style="left:18px;top:73px;width:240px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff"><div data-in="8,wipe" style="left:9px;top:5px;white-space:nowrap"><b style="position:static;font-weight:600">Weeknight miso ramen</b></div></div>
+            <div style="left:18px;top:110px;font-size:11px;color:var(--muted)">Tags</div><div class="fld" data-green="20" style="left:18px;top:129px;width:240px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff"><div data-in="20,wipe" style="left:9px;top:5px;white-space:nowrap"><span class="pchip org" style="position:static">Dinner</span> <span class="pchip yel" style="position:static">Quick</span> <span class="pchip pnk" style="position:static">Noodles</span></div></div>
+            <div style="left:18px;top:166px;font-size:11px;color:var(--muted)">Status</div><div class="fld" data-green="32" style="left:18px;top:185px;width:240px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff"><div data-in="32,wipe" style="left:9px;top:5px;white-space:nowrap"><span class="pchip grn" style="position:static">To cook</span></div></div>
+            <div style="left:18px;top:222px;font-size:11px;color:var(--muted)">Meal plan (relation)</div><div class="fld" data-green="44" style="left:18px;top:241px;width:240px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff"><div data-in="44,wipe" style="left:9px;top:5px;white-space:nowrap"><span style="position:static">📅 This week</span></div></div>
+            <div style="left:18px;top:278px;font-size:11px;color:var(--muted)">Minutes</div><div class="fld" data-green="54" style="left:18px;top:297px;width:240px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff"><div data-in="54,wipe" style="left:9px;top:5px;white-space:nowrap">25</div></div>
+            <div style="left:18px;top:346px;width:240px;height:36px;border-radius:8px;background:var(--ink);color:#fff;text-align:center;line-height:36px;font-weight:600" data-press="72">Save to Notion</div>
+          </div>
+          <div class="ok" style="left:88px;top:398px;z-index:7" data-in="78,up"><b><svg><use href="#i-ok"/></svg></b>Saved to Recipes</div>
+          <div class="cur" data-path="0:290,300 60:290,300 70:180,366! 78:180,366 86:270,330 100:270,330"><i></i><svg><use href="#i-cur"/></svg></div>
+        </div></div>
+      </article>
+      <article class="demo " style="--tint:linear-gradient(140deg,#dcf3e2,#e8f4d9)">
+        <div class="txt"><h3>The whole article, not just a link</h3><p>Bold, links, headings, code, tables and images arrive as real Notion blocks, with cover and icon.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:520/350"><div class="scene" data-w="520" data-dur="9000" style="width:520px;height:350px">
+          <div class="win" style="left:24px;top:22px;width:216px;height:300px"><div class="top"><i></i><i></i><i></i><span>fieldnotes.blog</span></div>
+            <svg style="left:0;top:28px;width:216px;height:84px"><use href="#p-team"/></svg>
+            <div style="left:16px;top:122px;width:184px;font-size:15px;line-height:1.2;font-weight:750;letter-spacing:-.02em">Why small teams ship faster</div>
+            <div style="left:16px;top:166px;width:184px;font-size:11px;color:#444">Every handoff is a queue, and <b style="position:static">queues are where work waits.</b></div>
+            <div style="left:16px;top:226px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;background:#f6f6f4;font-weight:600">Team size</div><div style="left:90px;top:226px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;background:#f6f6f4;font-weight:600">Days</div><div style="left:16px;top:246px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">5</div><div style="left:90px;top:246px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">4</div><div style="left:16px;top:266px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">12</div><div style="left:90px;top:266px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">11</div>
+            <div data-scan style="left:0;top:28px;width:216px;height:46px;background:linear-gradient(transparent,rgba(22,163,74,.28));border-bottom:2px solid #16a34a;opacity:0"></div>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1f6b41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="left:247px;top:150px;width:26px;height:26px"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="win" style="left:280px;top:8px;width:216px;height:332px">
+            <svg style="left:0;top:0;width:216px;height:74px" data-in="10"><use href="#p-team"/></svg>
+            <div style="left:16px;top:56px;font-size:28px;line-height:1.2" data-in="16,pop">📝</div>
+            <div style="left:16px;top:96px;width:184px;font-size:15px;line-height:1.2;font-weight:750;letter-spacing:-.02em" data-in="24,up">Why small teams ship faster</div>
+            <div class="flow-in" style="position:absolute;left:16px;top:138px;width:188px" data-in="32,up"><div class="prop"><span>Author</span><span>Maya Chen</span></div><div class="prop"><span>Tags</span><span><span class="pchip yel">Teams</span></span></div></div>
+            <div style="left:16px;top:194px;width:184px;font-size:11px;color:#444" data-in="42,up">Every handoff is a queue, and <b style="position:static">queues are where work waits.</b></div>
+            <div style="left:0;top:0;width:216px;height:320px" data-in="52,up"><div style="left:16px;top:254px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;background:#f6f6f4;font-weight:600">Team size</div><div style="left:90px;top:254px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;background:#f6f6f4;font-weight:600">Days</div><div style="left:16px;top:274px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">5</div><div style="left:90px;top:274px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">4</div><div style="left:16px;top:294px;width:75px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">12</div><div style="left:90px;top:294px;width:53px;height:21px;border:1px solid var(--line);font-size:10px;line-height:19px;padding:0 6px;">11</div></div>
+          </div>
+        </div></div>
+      </article>
+      <article class="demo " style="--tint:linear-gradient(140deg,#fff2c4,#ffe7cf)">
+        <div class="txt"><h3>Keep the line that mattered</h3><p>Select text, right-click, save. It links back to the exact spot, and joins the page if you've saved it already.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:520/350"><div class="scene" data-w="520" data-dur="9500" style="width:520px;height:350px">
+          <div class="win" style="left:24px;top:8px;width:300px;height:340px"><div class="top"><i></i><i></i><i></i><span>fieldnotes.blog/small-teams-ship-faster</span></div>
+            <div style="left:22px;top:46px;font-size:18px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Why small teams ship faster</div>
+            <div class="ln" style="left:22px;top:84px;width:250px"></div><div class="ln" style="left:22px;top:100px;width:232px"></div><div class="ln" style="left:22px;top:116px;width:120px"></div>
+            <div data-in="10,sweep" style="left:20px;top:139px;width:222px;height:22px;background:#ffe27a;border-radius:3px"></div>
+            <div style="left:22px;top:139px;font-size:14px;line-height:22px;font-weight:550;white-space:nowrap">Queues are where work waits.</div>
+            <div class="ln" style="left:22px;top:178px;width:250px"></div><div class="ln" style="left:22px;top:194px;width:240px"></div><div class="ln" style="left:22px;top:210px;width:254px"></div><div class="ln" style="left:22px;top:226px;width:190px"></div><div class="ln" style="left:22px;top:258px;width:246px"></div><div class="ln" style="left:22px;top:274px;width:252px"></div><div class="ln" style="left:22px;top:290px;width:150px"></div>
+          </div>
+          <div data-menu="30,50" style="left:176px;top:168px;width:186px;height:86px;background:#fff;border-radius:9px;box-shadow:0 14px 34px -8px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);z-index:4;opacity:0">
+            <div style="left:14px;top:8px;color:var(--muted)">Copy</div>
+            <div style="left:5px;right:5px;top:30px;height:26px;border-radius:5px;background:#eceef8"></div>
+            <div style="left:14px;top:35px;font-weight:600;white-space:nowrap">Save selection to Notion</div>
+            <div style="left:14px;top:62px;color:var(--muted)">Print…</div>
+          </div>
+          <div class="win" style="left:262px;top:150px;width:236px;height:170px;z-index:5" data-in="54,up">
+            <div style="left:18px;top:14px;font-size:11px;color:var(--faint)">Reading list</div>
+            <div style="left:18px;top:33px;font-size:14px;font-weight:700;white-space:nowrap">Why small teams ship faster</div>
+            <div data-in="60" style="left:18px;top:68px;width:3px;height:48px;background:#111"></div>
+            <div data-in="60,up" style="left:32px;top:68px;width:190px;font-size:13px;white-space:nowrap">Queues are where work waits.</div>
+            <div data-in="66,up" style="left:32px;top:93px;font-size:12px;color:#2563eb;text-decoration:underline;white-space:nowrap">Go to highlight ↗</div>
+            <div class="ln" style="left:18px;top:134px;width:190px"></div><div class="ln" style="left:18px;top:149px;width:120px"></div>
+          </div>
+          <div class="cur" data-path="0:300,300 9:46,152 24:264,152! 30:264,152 42:270,212! 50:280,215 62:420,300 100:420,300"><i></i><svg><use href="#i-cur"/></svg></div>
+        </div></div>
+      </article>
+      <article class="demo w5" style="--tint:linear-gradient(140deg,#ece2fb,#fbe2f0)">
+        <div class="txt"><h3>Save all tabs</h3><p>Send every open tab to Notion in one go. Pages you've already saved are skipped.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:430/345"><div class="scene" data-w="430" data-dur="8500" style="width:430px;height:345px">
+          <div class="win" style="left:30px;top:8px;width:370px;height:360px;border-radius:14px 14px 0 0">
+            <div style="left:18px;top:15px;font-weight:700;font-size:15px">Save all tabs</div><div style="right:18px;top:18px;font-size:11px;color:var(--faint)">5 open tabs</div>
+            <div style="left:18px;top:48px;width:52px;height:34px;border-radius:6px;overflow:hidden"><svg style="left:0;top:0;width:52px;height:34px"><use href="#p-ramen"/></svg></div><div style="left:82px;top:56px;font-size:12.5px;font-weight:550;white-space:nowrap">Weeknight miso ramen</div><div class="tick" data-in="36,pop" style="right:20px;top:57px;width:20px;height:20px;border-radius:50%;background:#22c55e"><svg style="left:4.5px;top:4.5px"><use href="#i-ok"/></svg></div><div style="left:18px;top:88px;width:52px;height:34px;border-radius:6px;overflow:hidden"><svg style="left:0;top:0;width:52px;height:34px"><use href="#p-alps"/></svg></div><div style="left:82px;top:96px;font-size:12.5px;font-weight:550;white-space:nowrap">Four days in the Dolomites</div><div class="tick" data-in="43,pop" style="right:20px;top:97px;width:20px;height:20px;border-radius:50%;background:#22c55e"><svg style="left:4.5px;top:4.5px"><use href="#i-ok"/></svg></div><div style="left:18px;top:128px;width:52px;height:34px;border-radius:6px;overflow:hidden;opacity:.45"><svg style="left:0;top:0;width:52px;height:34px"><use href="#p-team"/></svg></div><div style="left:82px;top:136px;font-size:12.5px;font-weight:550;white-space:nowrap;color:var(--faint)">Why small teams ship faster</div><div data-in="6" style="right:18px;top:140px;font-size:10.5px;color:var(--faint)">Already saved</div><div style="left:18px;top:168px;width:52px;height:34px;border-radius:6px;overflow:hidden"><svg style="left:0;top:0;width:52px;height:34px"><use href="#p-lamp"/></svg></div><div style="left:82px;top:176px;font-size:12.5px;font-weight:550;white-space:nowrap">Walnut desk lamp</div><div class="tick" data-in="57,pop" style="right:20px;top:177px;width:20px;height:20px;border-radius:50%;background:#22c55e"><svg style="left:4.5px;top:4.5px"><use href="#i-ok"/></svg></div><div style="left:18px;top:208px;width:52px;height:34px;border-radius:6px;overflow:hidden"><svg style="left:0;top:0;width:52px;height:34px"><use href="#p-paper"/></svg></div><div style="left:82px;top:216px;font-size:12.5px;font-weight:550;white-space:nowrap">Sleep and memory: a review</div><div class="tick" data-in="64,pop" style="right:20px;top:217px;width:20px;height:20px;border-radius:50%;background:#22c55e"><svg style="left:4.5px;top:4.5px"><use href="#i-ok"/></svg></div>
+            <div data-press="24" style="left:18px;top:252px;width:334px;height:36px;border-radius:8px;background:var(--ink);color:#fff;text-align:center;line-height:36px;font-weight:600;font-size:13px">Save 4 tabs</div>
+          </div>
+          <div class="ok" style="left:124px;top:306px;z-index:7" data-in="74,up"><b><svg><use href="#i-ok"/></svg></b>4 tabs saved to Notion</div>
+          <div class="cur" data-path="0:380,120 10:380,120 22:270,280! 32:270,280 44:408,250 100:408,250"><i></i><svg><use href="#i-cur"/></svg></div>
+        </div></div>
+      </article>
+      <article class="demo w7" style="--tint:linear-gradient(140deg,#dceffa,#e1e4fd)">
+        <div class="txt"><h3>Starts from your Notion templates</h3><p>Pick a template from your database and the clip goes right below its content.</p></div>
+        <div class="fit" aria-hidden="true" style="aspect-ratio:610/345"><div class="scene" data-w="610" data-dur="9000" style="width:610px;height:345px">
+          <div class="win" style="left:30px;top:30px;width:206px;height:212px">
+            <div style="left:16px;top:14px;font-size:11px;color:var(--muted)">Template</div>
+            <div style="left:16px;top:46px;font-size:15px">📄</div><div style="left:44px;top:48px;font-size:13px;font-weight:550;white-space:nowrap">No template</div>
+            <div data-in="18" style="left:8px;right:8px;top:78px;height:34px;border-radius:7px;background:#e9ecfb"></div><div style="left:16px;top:84px;font-size:15px">📚</div><div style="left:44px;top:86px;font-size:13px;font-weight:550;white-space:nowrap">Book notes</div>
+            <div style="left:16px;top:122px;font-size:15px">🍜</div><div style="left:44px;top:124px;font-size:13px;font-weight:550;white-space:nowrap">Recipe card</div>
+            <div style="left:16px;top:160px;font-size:15px">🧪</div><div style="left:44px;top:162px;font-size:13px;font-weight:550;white-space:nowrap">Paper summary</div>
+          </div>
+          <svg data-in="24" viewBox="0 0 24 24" fill="none" stroke="#4150a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="left:246px;top:124px;width:28px;height:28px"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="win" style="left:284px;top:8px;width:296px;height:372px;border-radius:12px 12px 0 0">
+            <div style="left:22px;top:18px;font-size:19px;font-weight:750;letter-spacing:-.03em" data-in="26,up">📚 The long way round</div>
+            <div data-in="30,up" style="left:22px;top:56px;width:252px;height:38px;border-radius:7px;background:#fff4d6"><div style="left:12px;top:10px;white-space:nowrap">💡 What will I remember in a year?</div></div>
+            <div data-in="34,up" style="left:22px;top:106px;font-size:14px;font-weight:700">Key ideas</div>
+            <div data-in="38,up" style="left:22px;top:130px;width:13px;height:13px;border:1.5px solid #bbb;border-radius:3px"></div><div data-in="38,up" style="left:43px;top:128px;color:var(--muted)">Write three</div>
+            <div data-clip style="left:12px;top:160px;width:272px;height:176px;border-radius:9px;box-shadow:0 0 0 2px #4d6bff;opacity:0"></div>
+            <div data-in="54,up" style="left:22px;top:170px;width:252px;height:92px;border-radius:7px;overflow:hidden"><svg style="left:0;top:0;width:252px;height:92px"><use href="#p-book"/></svg></div>
+            <div data-in="60,up" style="left:22px;top:274px;font-size:12px;color:#444;width:252px">She sold the car, packed one bag and walked out of the city on a Tuesday.</div>
+            <div data-in="66,up" class="ln" style="left:22px;top:320px;width:210px"></div>
+          </div>
+          <div class="cur" data-path="0:210,300 14:130,130! 24:130,130 40:200,280 100:200,280"><i></i><svg><use href="#i-cur"/></svg></div>
+        </div></div>
+      </article>
+    </div>
     <div class="grid">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><h3>Any database, any column</h3><p>Tags, status, select, date, checkbox, URL, text, number, files and relations, set right in the popup. Add new options as you go, or save into a plain page.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><h3>Presets</h3><p>Save "Recipes + Dinner" or "Jobs + Applied" once and reuse it in one click.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3>Website defaults</h3><p>Amazon always goes to Shopping, LinkedIn to Jobs. Set it once, it's automatic.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><h3>Auto-filled page info</h3><p>Author, published date, site and summary land in matching columns on their own.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><h3>Full articles, cover and icon</h3><p>Links, bold, headings, lists, quotes, code, tables and images, with the page's image as the Notion cover.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Update, don't duplicate</h3><p>Already saved that page? SafeClip spots it, so you can edit its fields and add a note instead of making a copy. Right-click selected text and it's added to that page, with a link back to the exact spot.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h12M10 6l6 6-6 6"/><path d="M20 4v16"/></svg><h3>Quick save</h3><p>Alt+Shift+S or right-click → Save page to Notion, using your last database and tags. If the page is already saved, it asks first.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><h3>Screenshots</h3><p>Drag over any part of the page and it's saved with your clip, or into a files column.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><h3>Your Notion templates</h3><p>Pick a template from your database and the clip goes below its content.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg><h3>Save all tabs</h3><p>Send every open tab to Notion in one go, skipping pages you've already saved.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><h3>Every workspace</h3><p>Connect personal and work Notion and save to any of them from one list. Presets sync to every computer.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Private by design</h3><p>Pages go straight from your browser to Notion. No tracking, no ads, no middleman.</p></div>
     </div>
@@ -634,6 +817,89 @@ addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), 
     }
   }
   loop();
+})();
+
+// feature demos: each scene loops while it is on screen
+(() => {
+  const scenes = [...document.querySelectorAll(".scene")];
+  const fit = new ResizeObserver((es) => es.forEach((e) => {
+    const s = e.target.firstElementChild;
+    s.style.setProperty("--k", e.contentRect.width / s.dataset.w);
+  }));
+  scenes.forEach((s) => fit.observe(s.parentElement));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const playing = new IntersectionObserver((es) => es.forEach((e) =>
+    e.target.anims.forEach((a) => (e.isIntersecting ? a.play() : a.pause()))), { threshold: 0.15 });
+  const run = (el, list) => {
+    const card = el.parentElement;
+    (card.anims ||= []).push(...list);
+    list.forEach((a) => a.pause());
+    playing.observe(card);
+  };
+
+  // the wall of pages: a second copy makes the loop seamless
+  document.querySelectorAll(".lane").forEach((lane, i) => {
+    [...lane.children].forEach((t) => lane.append(t.cloneNode(true)));
+    const half = "translateX(calc(-50% + 0px))";
+    run(lane, [lane.animate([{ transform: "none" }, { transform: half }],
+      { duration: 60000, iterations: Infinity, direction: i % 2 ? "reverse" : "normal" })]);
+  });
+
+  const out = "cubic-bezier(.2,.8,.2,1)", inout = "cubic-bezier(.6,0,.3,1)";
+  const from = {
+    up: { transform: "translateY(12px)" }, pop: { transform: "scale(.3)" },
+    wipe: { clipPath: "inset(0 100% 0 0)" }, sweep: { clipPath: "inset(0 100% 0 0)" },
+  };
+  const to = { up: { transform: "none" }, pop: { transform: "none" }, wipe: { clipPath: "inset(0 0 0 0)" }, sweep: { clipPath: "inset(0 0 0 0)" } };
+
+  scenes.forEach((scene) => {
+    const duration = +scene.dataset.dur, list = [];
+    // frames: [percent, styles, easing to the next frame]
+    const add = (el, frames) => list.push(el.animate(
+      frames.map(([t, css, easing = "linear"]) => ({ offset: t / 100, easing, ...css })), { duration, iterations: Infinity }));
+    const each = (name, fn) => scene.querySelectorAll(`[data-${name}]`).forEach((el) => fn(el, el.dataset[name]));
+
+    each("in", (el, v) => {
+      const [at, kind] = v.split(","), t = +at, len = kind === "sweep" ? 14 : kind === "wipe" ? 8 : 5;
+      const a = { opacity: 0, ...from[kind] }, b = { opacity: 1, ...to[kind] };
+      if (kind === "sweep" || kind === "wipe") a.opacity = 1;
+      add(el, [[0, a], [t, a, kind === "sweep" ? inout : out], [t + len, b], [95, b], [98, { ...b, opacity: 0 }], [100, { ...b, opacity: 0 }]]);
+    });
+    each("green", (el, v) => {
+      const off = { backgroundColor: "#fff", borderColor: "#e9e9e6" }, on = { backgroundColor: "#ecf8ef", borderColor: "#8fd0a5" };
+      add(el, [[0, off], [+v, off], [+v + 3, on], [+v + 9, on], [+v + 14, off], [100, off]]);
+    });
+    each("press", (el, v) => add(el, [[0, { transform: "none" }], [+v - 2, { transform: "none" }], [+v, { transform: "scale(.95)" }], [+v + 2, { transform: "none" }], [100, { transform: "none" }]]));
+    each("menu", (el, v) => {
+      const [a, b] = v.split(",").map(Number);
+      add(el, [[0, { opacity: 0 }], [a - 3, { opacity: 0 }], [a, { opacity: 1 }], [b, { opacity: 1 }], [b + 2, { opacity: 0 }], [100, { opacity: 0 }]]);
+    });
+    each("scan", (el) => add(el, [[0, { opacity: 0, transform: "none" }], [6, { opacity: 0, transform: "none" }], [9, { opacity: 1, transform: "none" }], [54, { opacity: 1, transform: "translateY(224px)" }], [58, { opacity: 0, transform: "translateY(224px)" }], [100, { opacity: 0, transform: "none" }]]));
+    each("clip", (el) => add(el, [[0, { opacity: 0 }], [48, { opacity: 0 }], [52, { opacity: 1 }], [76, { opacity: 1 }], [82, { opacity: 0 }], [100, { opacity: 0 }]]));
+    // drag a box over the page, flash, and the picture flies into Notion
+    each("box", (el, v) => {
+      const [, , w, h] = v.split(","), a = { width: "0px", height: "0px" }, b = { width: w + "px", height: h + "px" };
+      add(el, [[0, { ...a, opacity: 0 }], [11, { ...a, opacity: 0 }], [13, { ...a, opacity: 1 }, inout], [33, { ...b, opacity: 1 }], [39, { ...b, opacity: 1 }], [42, { ...b, opacity: 0 }], [100, { ...b, opacity: 0 }]]);
+    });
+    each("flash", (el) => add(el, [[0, { opacity: 0 }], [37, { opacity: 0 }], [38.5, { opacity: 0.9 }], [43, { opacity: 0 }], [100, { opacity: 0 }]]));
+    each("shot", (el) => {
+      const a = { left: "72px", top: "104px", width: "300px", height: "166px", boxShadow: "0 20px 40px -10px rgba(0,0,0,.5)" };
+      const b = { left: "414px", top: "184px", width: "184px", height: "102px", boxShadow: "0 0 0 0 rgba(0,0,0,0)" };
+      add(el, [[0, { ...a, opacity: 0 }], [38, { ...a, opacity: 0 }], [39, { ...a, opacity: 1 }], [47, { ...a, opacity: 1 }, inout], [60, { ...b, opacity: 1 }], [95, { ...b, opacity: 1 }], [98, { ...b, opacity: 0 }], [100, { ...b, opacity: 0 }]]);
+    });
+    // "percent:x,y" stops, "!" for a click
+    each("path", (el, v) => {
+      const stops = v.split(" ").map((s) => { const [, t, x, y, c] = s.match(/^(\d+):(\d+),(\d+)(!?)$/); return { t: +t, css: { transform: `translate(${x}px,${y}px)` }, c }; });
+      add(el, stops.map((s) => [s.t, s.css, inout]));
+      add(el, [[0, { opacity: 0 }], [3, { opacity: 1 }], [88, { opacity: 1 }], [92, { opacity: 0 }], [100, { opacity: 0 }]]);
+      const ring = [[0, { opacity: 0, transform: "scale(.2)" }]];
+      stops.filter((s) => s.c).forEach(({ t }) => ring.push([t, { opacity: 0, transform: "scale(.2)" }], [t + 0.5, { opacity: 1, transform: "scale(.3)" }], [t + 5, { opacity: 0, transform: "scale(1.6)" }], [t + 5.1, { opacity: 0, transform: "scale(.2)" }]));
+      ring.push([100, { opacity: 0, transform: "scale(.2)" }]);
+      add(el.querySelector("i"), ring);
+    });
+    run(scene, list);
+  });
 })();
 </script>
 </body>
