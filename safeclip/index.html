@@ -120,6 +120,44 @@ h1 .soft{color:var(--faint)}
 @media (prefers-reduced-motion:reduce){.cycle>.state{animation:none}.cycle>.s3{opacity:1}}
 @media (max-width:860px){.toast{left:50%;transform:translateX(-50%);bottom:20px}.stage{padding:24px 16px 0}.article{padding:28px 22px}.popup{right:50%;transform:translateX(50%);top:70px;width:300px}.article .hide-sm{display:none}}
 
+/* hero animation (only when JS adds .anim) */
+.stage{perspective:1800px}
+.browser{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.stage.anim .browser.enter{--rx:14deg}
+.cursor,.ndb{display:none}
+.anim .cursor{display:block;position:absolute;left:0;top:0;width:20px;height:20px;z-index:6;pointer-events:none;transition:transform .85s cubic-bezier(.65,0,.35,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.anim .cursor svg{width:20px;height:20px;display:block}
+.anim .cursor::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(17,17,17,.25);scale:0;opacity:0}
+.anim .cursor.click::after{animation:ring .45s ease-out}
+@keyframes ring{0%{scale:.2;opacity:1}100%{scale:1.6;opacity:0}}
+.anim mark{background:linear-gradient(color-mix(in srgb,#facc15 45%,transparent),color-mix(in srgb,#facc15 45%,transparent)) no-repeat 0 0/0% 100%;transition:background-size .9s ease}
+.anim mark.on{background-size:100% 100%}
+.anim .popup{opacity:0;scale:.94;translate:0 -10px;transform-origin:top right;transition:opacity .3s,scale .35s cubic-bezier(.2,.8,.2,1.2),translate .35s}
+.anim .popup.open{opacity:1;scale:1;translate:0 0}
+.anim .popup .inp{transition:background .4s,border-color .4s;min-height:31px}
+.anim .popup .inp.t{min-height:33px}
+.anim .popup .inp.flash{background:color-mix(in srgb,#16a34a 9%,transparent);border-color:color-mix(in srgb,#16a34a 40%,var(--line))}
+.anim .chip{transition:background .25s,color .25s,border-color .25s}
+.anim .save{transition:scale .15s}
+.anim .save.press{scale:.92}
+.anim .toast{opacity:0;translate:0 14px;transition:opacity .3s,translate .35s}
+.anim .toast.show{opacity:1;translate:0 0}
+.anim .cycle>.state{animation:none;opacity:0;transition:opacity .3s}
+.anim .cycle>.state.on{opacity:1}
+.anim .ndb{display:block;position:absolute;top:58px;right:28px;width:330px;background:var(--card);border-radius:14px;box-shadow:0 24px 60px -12px rgba(0,0,0,.35),0 0 0 1px var(--line);font-size:12.5px;overflow:hidden;opacity:0;scale:.96;translate:0 10px;transition:opacity .35s,scale .4s,translate .4s}
+.anim .ndb.show{opacity:1;scale:1;translate:0 0}
+.ndb .nh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.ndb .nh small{margin-left:auto;font-weight:500;color:var(--faint);font-size:11px}
+.ndb .nc,.ndb .nr{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line)}
+.ndb .nc{padding:7px 16px;color:var(--faint);font-size:11px;font-weight:600}
+.ndb .nr{color:var(--muted)}
+.ndb .nr:last-child{border-bottom:0}
+.ndb .nr b{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndb .nr .st{font-size:11px;border-radius:5px;padding:1px 7px;background:var(--soft);justify-self:start}
+.ndb .nr.new{max-height:0;padding-top:0;padding-bottom:0;opacity:0;overflow:hidden;transition:max-height .5s,padding .5s,opacity .5s .2s}
+.ndb.show .nr.new{max-height:60px;padding-top:9px;padding-bottom:9px;opacity:1;background:color-mix(in srgb,#facc15 16%,transparent)}
+@media (max-width:860px){.anim .ndb{right:50%;transform:translateX(50%);top:70px;width:300px}.anim .popup{transform-origin:top center}}
+
 /* sections */
 section{padding:110px 0}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -316,6 +354,14 @@ footer .links{display:flex;gap:22px}
           </div>
           <div class="pfoot"><small>Full page · with highlight</small><span class="save">Save to Notion</span></div>
         </div>
+        <div class="ndb">
+          <div class="nh">Reading list <small>Notion</small></div>
+          <div class="nc"><span>Name</span><span>Status</span></div>
+          <div class="nr new"><b>Why small teams ship faster</b><span class="st">To read</span></div>
+          <div class="nr"><b>How good teams write docs</b><span class="st">Reading</span></div>
+          <div class="nr"><b>The case for boring technology</b><span class="st">Read</span></div>
+        </div>
+        <div class="cursor"><svg viewBox="0 0 24 24"><path d="M4 2l16 10.5-7 1.6 4 7.4-3 1.5-4-7.5L4 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
         <div class="toast">
           <div class="cycle">
             <div class="state s1"><span class="ic"><i></i></span>Saving to Reading list…</div>
@@ -442,6 +488,132 @@ footer .links{display:flex;gap:22px}
 <script>
 const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+(() => {
+  const stage = document.querySelector(".stage");
+  if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const $ = (q) => stage.querySelector(q), $$ = (q) => [...stage.querySelectorAll(q)];
+  const browser = $(".browser"), popup = $(".popup"), toast = $(".toast"), ndb = $(".ndb");
+  const cursor = $(".cursor"), mark = $("mark"), icon = $(".tbicon"), save = $(".save");
+  const inps = $$(".popup .inp"); // save to, title, author, status
+  const preset = $(".presets .chip");
+  const chips = $$(".popup .chip");
+  const tags = $$(".popup .f:last-child .chip");
+  const states = $$(".cycle > .state");
+  const texts = inps.map((e) => e.textContent);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  cursor.style.opacity = "0";
+  stage.classList.add("anim");
+  browser.classList.add("enter");
+
+  // 3D: tilted until it scrolls into view, then follows the mouse a little
+  const fine = matchMedia("(pointer: fine)").matches;
+  stage.addEventListener("pointermove", (e) => {
+    if (!fine) return;
+    const r = stage.getBoundingClientRect();
+    browser.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 6 + "deg");
+    browser.style.setProperty("--rx", -((e.clientY - r.top) / r.height - 0.5) * 4 + "deg");
+  });
+  stage.addEventListener("pointerleave", () => {
+    browser.style.removeProperty("--rx");
+    browser.style.removeProperty("--ry");
+  });
+
+  let visible = false, wake = null;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) {
+      setTimeout(() => browser.classList.remove("enter"), 150);
+      if (wake) { wake(); wake = null; }
+    }
+  }, { threshold: 0.25 }).observe(stage);
+  const whenVisible = () => (visible ? null : new Promise((r) => (wake = r)));
+
+  const pos = (el, fx = 0.5, fy = 0.5) => {
+    if (el === browser) return [browser.clientWidth * fx, browser.clientHeight * fy];
+    const b = browser.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const k = browser.clientWidth / b.width || 1; // undo any tilt shrink
+    return [(r.left - b.left + r.width * fx) * k, (r.top - b.top + r.height * fy) * k];
+  };
+  const place = (x, y) => (cursor.style.transform = `translate(${x}px,${y}px)`);
+  const move = async (el, fx, fy, ms = 900) => { place(...pos(el, fx, fy)); await sleep(ms); };
+  const click = async () => {
+    cursor.classList.remove("click"); void cursor.offsetWidth; cursor.classList.add("click");
+    await sleep(250);
+  };
+  const fill = async (el, text, typed) => {
+    el.classList.add("flash");
+    if (typed) for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await sleep(28); }
+    else el.textContent = text;
+    await sleep(typed ? 120 : 260);
+    setTimeout(() => el.classList.remove("flash"), 700);
+  };
+  const show = (i) => states.forEach((s, k) => s.classList.toggle("on", k === i));
+
+  const reset = () => {
+    mark.classList.remove("on");
+    popup.classList.remove("open");
+    toast.classList.remove("show");
+    ndb.classList.remove("show");
+    show(-1);
+    inps.forEach((e) => (e.textContent = ""));
+    chips.forEach((c) => c.classList.remove("on"));
+    cursor.style.transition = "none";
+    cursor.style.opacity = "1";
+    place(...pos(browser, 0.3, 0.92));
+    void cursor.offsetWidth;
+    cursor.style.transition = "";
+  };
+
+  async function loop() {
+    for (;;) {
+      await whenVisible();
+      reset();
+      await sleep(700);
+      // highlight a sentence
+      await move(mark, 0, 0.7);
+      mark.classList.add("on");
+      cursor.style.transition = "transform .9s ease";
+      await move(mark, 1, 0.7, 950);
+      cursor.style.transition = "";
+      // open SafeClip
+      await move(icon);
+      await click();
+      popup.classList.add("open");
+      await sleep(450);
+      // page info fills itself in
+      await fill(inps[1], texts[1], true);
+      await fill(inps[2], texts[2]);
+      await sleep(350);
+      // pick the Reading preset
+      await move(preset, 0.5, 0.5, 800);
+      await click();
+      preset.classList.add("on");
+      await sleep(150);
+      await fill(inps[0], texts[0]);
+      await fill(inps[3], texts[3]);
+      tags[0].classList.add("on"); await sleep(160); tags[1].classList.add("on");
+      await sleep(600);
+      // save
+      await move(save, 0.5, 0.55, 800);
+      save.classList.add("press"); await click(); save.classList.remove("press");
+      await sleep(150);
+      popup.classList.remove("open");
+      toast.classList.add("show");
+      show(0); await sleep(1500);   // saving
+      show(1); await sleep(2200);   // offline, kept safe
+      show(0); await sleep(1100);   // retrying
+      show(2); await sleep(500);    // saved
+      ndb.classList.add("show");
+      await move(browser, 0.55, 0.85, 900);
+      await sleep(3600);
+      ndb.classList.remove("show");
+      toast.classList.remove("show");
+      await sleep(700);
+    }
+  }
+  loop();
+})();
 </script>
 </body>
 </html>
